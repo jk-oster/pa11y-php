@@ -23,6 +23,7 @@ export default defineUserConfig({
     sidebar: [
       '/README.md',
       '/usage.md',
+      '/reference.md',
     ],
     home: '/',
     colorMode: 'auto',
