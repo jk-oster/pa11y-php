@@ -12,7 +12,7 @@ on:
 jobs:
   test:
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 5
+    timeout-minutes: 15
     strategy:
       fail-fast: true
       matrix:
@@ -30,6 +30,20 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install Chrome dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libnss3 libatk-bridge2.0-0 libxcomposite1 libxrandr2 libgbm-dev libxdamage1 libxfixes3 libasound2
+
+      - name: Install pa11y toolchain
+        run: npm install --global --no-fund --no-audit pa11y github:jk-oster/pa11y-ci
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
