@@ -21,6 +21,8 @@ class Pa11yCi
 
     protected ?string $outputFilePath = null;
 
+    protected bool $outputFilePathIsTemporary = false;
+
     public static function fromUrls(array $urls): Pa11yCi
     {
         return new Pa11yCi($urls);
@@ -221,6 +223,7 @@ class Pa11yCi
     {
         if ($path === null) {
             $path = tempnam(sys_get_temp_dir(), 'pa11y_');
+            $this->outputFilePathIsTemporary = true;
         }
 
         $this->outputFilePath = $path;
@@ -319,11 +322,12 @@ class Pa11yCi
         }
 
         if (is_string($result) && file_exists($result)) {
-            $output = file_get_contents($result);
+            $outputFilePath = $result;
+            $output = file_get_contents($outputFilePath);
             $result = json_decode($output, true);
 
-            if ($this->deleteTempFiles) {
-                unlink($result);
+            if ($this->deleteTempFiles && $this->outputFilePathIsTemporary && $outputFilePath === $this->outputFilePath) {
+                unlink($outputFilePath);
             }
         }
 
