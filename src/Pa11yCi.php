@@ -224,6 +224,8 @@ class Pa11yCi
         if ($path === null) {
             $path = tempnam(sys_get_temp_dir(), 'pa11y_');
             $this->outputFilePathIsTemporary = true;
+        } else {
+            $this->outputFilePathIsTemporary = false;
         }
 
         $this->outputFilePath = $path;
