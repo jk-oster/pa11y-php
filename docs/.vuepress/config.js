@@ -10,6 +10,9 @@ export default defineUserConfig({
   bundler: viteBundler(),
   theme: defaultTheme({
     navbar: [
+      { text: 'Guide', link: '/' },
+      { text: 'Usage', link: '/usage.html' },
+      { text: 'Reference', link: '/reference.html' },
       { text: 'Author', link: 'https://jakobosterberger.com' },
       { text: 'Blog', link: 'https://jakobosterberger.com/posts' }
     ],
