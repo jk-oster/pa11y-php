@@ -8,12 +8,12 @@
         "pa11y-ci": "github:jk-oster/pa11y-ci#8b0676aeccfb3a317b144cae88f82ac137ee8657"
     },
     "devDependencies": {
-        "@vuepress/bundler-vite": "^2.0.0-rc.18",
-        "@vuepress/plugin-search": "^2.0.0-rc.55",
-        "@vuepress/plugin-shiki": "^2.0.0-rc.56",
-        "@vuepress/theme-default": "^2.0.0-rc.56",
+        "@vuepress/bundler-vite": "2.0.0-rc.33",
+        "@vuepress/plugin-search": "2.0.0-rc.142",
+        "@vuepress/plugin-shiki": "2.0.0-rc.142",
+        "@vuepress/theme-default": "2.0.0-rc.142",
         "sass-embedded": "^1.80.3",
         "vue": "^3.5.12",
-        "vuepress": "^2.0.0-rc.18"
+        "vuepress": "2.0.0-rc.33"
     }
 }

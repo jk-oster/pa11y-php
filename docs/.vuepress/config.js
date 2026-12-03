@@ -7,9 +7,15 @@ import { shikiPlugin } from '@vuepress/plugin-shiki'
 const isProd = process.env.NODE_ENV === 'production'
 
 export default defineUserConfig({
-  bundler: viteBundler(),
+  bundler: viteBundler({
+    viteOptions: {
+      ssr: {
+        noExternal: true,
+      },
+    },
+  }),
   theme: defaultTheme({
-    navbar: [
+    nav: [
       { text: 'Guide', link: '/' },
       { text: 'Usage', link: '/usage.html' },
       { text: 'Reference', link: '/reference.html' },
@@ -24,9 +30,9 @@ export default defineUserConfig({
     editLinkText: 'Edit this page on GitHub',
     sidebarDepth: 2,
     sidebar: [
-      '/README.md',
-      '/usage.md',
-      '/reference.md',
+      { text: 'Getting Started', link: '/' },
+      { text: 'Usage', link: '/usage.html' },
+      { text: 'API Reference', link: '/reference.html' },
     ],
     home: '/',
     colorMode: 'auto',
@@ -36,7 +42,7 @@ export default defineUserConfig({
   title: 'Pa11y-PHP',
   description: 'A PHP wrapper for Pa11y. Easily generate accessibility reports for any page with PHP.',
   base: '/pa11y-php/',
-  
+
   plugins: [
     searchPlugin(),
 
