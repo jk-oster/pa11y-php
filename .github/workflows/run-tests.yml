@@ -40,7 +40,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libnss3 libatk-bridge2.0-0 libxcomposite1 libxrandr2 libgbm-dev libxdamage1 libxfixes3 libasound2
+          sudo apt-get install -y libnss3 libatk-bridge2.0-0t64 libxcomposite1 libxrandr2 libgbm-dev libxdamage1 libxfixes3 libasound2t64
 
       - name: Install pa11y toolchain
         run: npm install --global --no-fund --no-audit pa11y github:jk-oster/pa11y-ci
