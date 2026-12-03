@@ -44,8 +44,8 @@ $result->getNoticesCount();
 
 ## Requirements
 
-- PHP 8.1 or 8.2, as constrained by `composer.json` (`^8.1||^8.2`)
-- laravel 10 or 11, as constrained by `illuminate/support` (`^10||^11`)
+- PHP 8.3 or newer, as constrained by `composer.json` (`^8.3`)
+- Laravel 13, as constrained by `illuminate/support` (`^13.0`)
 - Node `^22.13.0 || >=24`
 - Chrome or Chromium for Puppeteer to drive
 - The fork `jk-oster/pa11y-ci`, not upstream `pa11y-ci`, because the package passes its config as an inline JSON string

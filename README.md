@@ -17,8 +17,8 @@ Both classes return issues as `Pa11yIssue` objects with rule code, type, message
 
 ## Requirements
 
-- PHP 8.1 or 8.2, as constrained by `composer.json` (`^8.1||^8.2`)
-- laravel 10 or 11, as constrained by `illuminate/support` (`^10||^11`)
+- PHP 8.3 or newer, as constrained by `composer.json` (`^8.3`)
+- Laravel 13, as constrained by `illuminate/support` (`^13.0`)
 - Node `^22.13.0 || >=24`
 - Chrome or Chromium for Puppeteer
 - The `jk-oster/pa11y-ci` fork. The package sends its config as inline JSON, which upstream `pa11y-ci` does not accept.
@@ -147,7 +147,7 @@ ddev npm install -g pa11y github:jk-oster/pa11y-ci
 ddev composer install:pa11y-linux-requirements
 ```
 
-The DDEV config uses PHP 8.2 and Node 24. The Node version matters because `pa11y` 10 rejects Node older than 22.13.
+The DDEV config uses PHP 8.4 and Node 24. The Node version matters because `pa11y` 10 rejects Node older than 22.13.
 
 ## Testing
 
