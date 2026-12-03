@@ -63,7 +63,7 @@
         "test-coverage": "vendor/bin/pest --coverage",
         "format": "vendor/bin/pint",
         "install:pa11y-globally": "npm install -g pa11y",
-        "install:pa11y-ci-globally": "npm install -g git@github.com:jk-oster/pa11y-ci.git",
+        "install:pa11y-ci-globally": "npm install -g github:jk-oster/pa11y-ci",
         "install:pa11y-linux-requirements": "sudo apt-get update && sudo apt-get install -y libnss3 libatk-bridge2.0-0 libxcomposite1 libxrandr2 libgbm-dev libxdamage1 libxfixes3 libasound2 chromium"
     },
     "config": {
