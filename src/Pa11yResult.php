@@ -54,12 +54,12 @@ class Pa11yResult implements ArrayAccess, JsonSerializable
      */
     public function json(): string
     {
-        return json_encode($this->rawResults ?? [], JSON_PRETTY_PRINT);
+        return json_encode($this->rawResults, JSON_PRETTY_PRINT);
     }
 
     public function jsonSerialize(): mixed
     {
-        return json_encode($this->rawResults ?? []);
+        return json_encode($this->rawResults);
     }
 
     public function saveJson(string $path): self
@@ -76,7 +76,7 @@ class Pa11yResult implements ArrayAccess, JsonSerializable
 
     public function getTotalIssueCount(): int
     {
-        return count($this->rawResults ?? []);
+        return count($this->rawResults);
     }
 
     /**
@@ -84,7 +84,7 @@ class Pa11yResult implements ArrayAccess, JsonSerializable
      */
     public function getErrors(): array
     {
-        return Arr::map(Arr::where($this->rawResults ?? [], fn ($issue) => $issue['type'] === 'error'), fn ($issue) => new Pa11yIssue($issue));
+        return Arr::map(Arr::where($this->rawResults, fn ($issue) => $issue['type'] === 'error'), fn ($issue) => new Pa11yIssue($issue));
     }
 
     /**
@@ -92,7 +92,7 @@ class Pa11yResult implements ArrayAccess, JsonSerializable
      */
     public function getWarnings(): array
     {
-        return Arr::map(Arr::where($this->rawResults ?? [], fn ($issue) => $issue['type'] === 'warning'), fn ($issue) => new Pa11yIssue($issue));
+        return Arr::map(Arr::where($this->rawResults, fn ($issue) => $issue['type'] === 'warning'), fn ($issue) => new Pa11yIssue($issue));
     }
 
     /**
@@ -100,7 +100,7 @@ class Pa11yResult implements ArrayAccess, JsonSerializable
      */
     public function getNotices(): array
     {
-        return Arr::map(Arr::where($this->rawResults ?? [], fn ($issue) => $issue['type'] === 'notice'), fn ($issue) => new Pa11yIssue($issue));
+        return Arr::map(Arr::where($this->rawResults, fn ($issue) => $issue['type'] === 'notice'), fn ($issue) => new Pa11yIssue($issue));
     }
 
     public function getErrorsCount(): int
@@ -123,7 +123,7 @@ class Pa11yResult implements ArrayAccess, JsonSerializable
      */
     public function getIssues(?string $code = null): ?array
     {
-        return Arr::map($code === null ? $this->rawResults : Arr::where($this->rawResults ?? [], fn ($issue) => $issue['code'] === $code), fn ($issue) => new Pa11yIssue($issue));
+        return Arr::map($code === null ? $this->rawResults : Arr::where($this->rawResults, fn ($issue) => $issue['code'] === $code), fn ($issue) => new Pa11yIssue($issue));
     }
 
     public function getIssueCount(?string $code): int
@@ -138,7 +138,7 @@ class Pa11yResult implements ArrayAccess, JsonSerializable
     {
         $result = [];
 
-        foreach (($this->rawResults ?? []) as $issue) {
+        foreach (($this->rawResults) as $issue) {
             $result[$issue['code']][] = new Pa11yIssue($issue);
         }
 

@@ -28,12 +28,12 @@ class Pa11yCiResult implements ArrayAccess, JsonSerializable
 
     public function json(): string
     {
-        return json_encode($this->rawResults ?? [], JSON_PRETTY_PRINT);
+        return json_encode($this->rawResults, JSON_PRETTY_PRINT);
     }
 
     public function jsonSerialize(): mixed
     {
-        return json_encode($this->rawResults ?? []);
+        return json_encode($this->rawResults);
     }
 
     public function saveJson(string $path): self

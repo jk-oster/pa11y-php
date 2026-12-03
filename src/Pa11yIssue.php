@@ -24,12 +24,12 @@ class Pa11yIssue implements ArrayAccess, JsonSerializable
      */
     public function json(): string
     {
-        return json_encode($this->rawIssue ?? [], JSON_PRETTY_PRINT);
+        return json_encode($this->rawIssue, JSON_PRETTY_PRINT);
     }
 
     public function jsonSerialize(): mixed
     {
-        return json_encode($this->rawIssue ?? []);
+        return json_encode($this->rawIssue);
     }
 
     public function setRawIssue(array $rawIssue): self
