@@ -54,4 +54,13 @@ export default defineUserConfig({
         })
       : [],
   ],
+
+  // the pinned theme reads the page type from `type`; keep the home layout
+  extendsPage(page) {
+    const { frontmatter, path } = page
+
+    if (path === '/' && frontmatter.home === true) {
+      frontmatter.type = 'home'
+    }
+  },
 });
