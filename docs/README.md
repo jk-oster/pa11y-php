@@ -5,7 +5,10 @@ description: "Create accessibility reports using pa11y in php."
 tags: [pa11y, accessibility, getting-started]
 timestamp: 2026-12-03T00:00:00+01:00
 resource: src/
-footer: "Made with ❤️ by <a href='https://jakobosterberger.com'>Jakob Osterberger</a> (c) 2024"
+home: true
+heroText: "PA11Y for PHP"
+tagline: "Accessibility reports using pa11y in php."
+footer: "Made with ❤️ by <a href='https://jakobosterberger.com'>Jakob Osterberger</a> © 2024. All Rights Reserved."
 footerHtml: true
 actions:
   - text: Get Started
