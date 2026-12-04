@@ -7,7 +7,7 @@ timestamp: 2026-12-03T00:00:00+01:00
 resource: src/
 home: true
 heroText: "PA11Y for PHP"
-tagline: "Accessibility reports using pa11y in php."
+tagline: "Create accessibility reports using php."
 footer: "Made with ❤️ by <a href='https://jakobosterberger.com'>Jakob Osterberger</a> © 2024. All Rights Reserved."
 footerHtml: true
 actions:
